@@ -10,7 +10,7 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   // April 26, 2027
-  targetTime = new Date(2027, 3, 26, 0, 0, 0).getTime();
+  targetTime = new Date(2027, 3, 24, 0, 0, 0).getTime();
 
   now = signal(Date.now());
 
