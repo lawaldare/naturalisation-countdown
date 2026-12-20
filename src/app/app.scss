@@ -186,21 +186,29 @@ h1 {
   }
 
   .countdown {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    grid-template-columns:
+      minmax(0, 1.25fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto
+      minmax(0, 1fr);
+    gap: 0.3rem;
   }
 
   .separator {
-    display: none;
+    font-size: clamp(1rem, 5vw, 1.5rem);
   }
 
   .unit {
-    padding: 1.35rem 0.5rem 1.15rem;
-    border-radius: 1rem;
+    padding: 1rem 0.2rem 0.85rem;
+    border-radius: 0.85rem;
   }
 
   .value {
-    font-size: clamp(2.7rem, 16vw, 4rem);
+    font-size: clamp(1.55rem, 9vw, 2.75rem);
+  }
+
+  .label {
+    margin-top: 0.45rem;
+    font-size: clamp(0.48rem, 2.4vw, 0.65rem);
+    letter-spacing: 0.08em;
   }
 }
 
