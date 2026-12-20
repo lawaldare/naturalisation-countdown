@@ -91,7 +91,9 @@ h1 {
 
 .countdown {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) auto repeat(3, minmax(0, 1fr));
+  grid-template-columns:
+    minmax(0, 1.25fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto
+    minmax(0, 1fr);
   align-items: stretch;
   gap: clamp(0.45rem, 1.8vw, 1rem);
   margin-top: clamp(2.25rem, 6vw, 4rem);
