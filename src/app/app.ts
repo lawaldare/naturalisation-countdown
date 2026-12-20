@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, OnDestroy, computed, signal } from '@angular/core';
 
 @Component({
   selector: 'app-root',
@@ -8,14 +7,19 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {
+export class App implements OnDestroy {
   // April 26, 2027
-  targetTime = new Date(2027, 3, 24, 0, 0, 0).getTime();
+  targetTime = new Date(2027, 3, 26, 0, 0, 0).getTime();
 
   now = signal(Date.now());
+  private intervalId: ReturnType<typeof setInterval>;
 
   constructor() {
-    setInterval(() => this.now.set(Date.now()), 1000);
+    this.intervalId = setInterval(() => this.now.set(Date.now()), 1000);
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.intervalId);
   }
 
   timeLeft = computed(() => Math.max(this.targetTime - this.now(), 0));
@@ -27,9 +31,4 @@ export class App {
   minutes = computed(() => Math.floor((this.timeLeft() / (1000 * 60)) % 60));
 
   seconds = computed(() => Math.floor((this.timeLeft() / 1000) % 60));
-
-  calcOffset(value: number, max: number) {
-    const circumference = 377; // 2πr (r=60)
-    return circumference - (value / max) * circumference;
-  }
 }
